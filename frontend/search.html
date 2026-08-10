@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Social — Search</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell" data-nav="search">
+    <div class="screen">
+      <div class="search-wrap">
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="search-input" placeholder="Search people…" autocomplete="off">
+        </div>
+      </div>
+
+      <div id="default-view">
+        <div class="section-title"><h2>Trending Topics</h2></div>
+        <div class="chip-row" id="trending-chips"></div>
+
+        <div class="section-title"><h2>People you may know</h2></div>
+        <div class="people-row" id="suggestions-row"></div>
+
+        <div class="section-title"><h2>Popular Posts</h2></div>
+        <div id="popular-posts"></div>
+      </div>
+
+      <div id="results-view" class="hidden"></div>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

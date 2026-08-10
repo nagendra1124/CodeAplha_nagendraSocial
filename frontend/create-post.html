@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Social — Create Post</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell" data-nav="create">
+    <div class="compose-header">
+      <a class="icon-btn" href="home.html" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </a>
+      <h1>Create Post</h1>
+      <button class="btn btn-primary btn-sm" id="post-btn">Post</button>
+    </div>
+
+    <div class="screen no-nav-pad">
+      <div class="compose-who">
+        <img class="avatar avatar-sm" id="me-avatar" src="" alt="">
+        <div>
+          <div style="font-weight:700; font-size:14px;" id="me-name"></div>
+          <span class="visibility">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9Z"/></svg>
+            Public
+          </span>
+        </div>
+      </div>
+
+      <textarea class="compose-textarea" id="caption" placeholder="What's on your mind?" rows="4"></textarea>
+
+      <div id="preview-grid" class="compose-preview-grid"></div>
+
+      <div class="compose-tools">
+        <label class="tool-btn" for="image-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 3.5 3.5L17 12l3 3"/></svg>
+          Photo
+        </label>
+        <input type="file" id="image-input" accept="image/*" class="hidden">
+        <button class="tool-btn" id="video-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="14" height="12" rx="2"/><path d="m21 8-4.5 3 4.5 3Z"/></svg>
+          Video
+        </button>
+        <button class="tool-btn" id="location-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          Location
+        </button>
+        <button class="tool-btn" id="poll-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 16v-4M12 16V8M16 16v-2"/></svg>
+          Poll
+        </button>
+      </div>
+
+      <div id="location-tag" class="hidden" style="padding:14px 16px 0; font-size:13px; color: var(--text-secondary); display:flex; align-items:center; gap:6px;"></div>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/create-post.js"></script>
+</body>
+</html>

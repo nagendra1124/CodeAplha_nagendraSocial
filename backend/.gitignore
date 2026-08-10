@@ -1,0 +1,7 @@
+node_modules/
+social.db
+social.db-shm
+social.db-wal
+uploads/*
+!uploads/.gitkeep
+.env

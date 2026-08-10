@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Social — Log in</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="screen no-nav-pad">
+      <div class="auth-screen">
+        <div class="auth-logo">M</div>
+        <h1>Welcome back</h1>
+        <p class="sub">Log in to see what your friends are sharing.</p>
+
+        <div class="auth-error" id="error-box"></div>
+
+        <form id="login-form">
+          <div class="field">
+            <label for="username">Username or email</label>
+            <input type="text" id="username" autocomplete="username" placeholder="e.g. zaki.khan" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" autocomplete="current-password" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Log in</button>
+        </form>
+
+        <p class="auth-switch">Don't have an account? <a href="register.html">Sign up</a></p>
+
+        <div class="demo-hint">
+          <strong>Try the demo:</strong> username <code>zaki.khan</code>, password <code>password123</code>
+          — or any seeded user (aylin.demir, daniel.lewis, sara.ali, john.doe, james.carter, maria.gomez) with the same password.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    if (Auth.isLoggedIn()) window.location.href = 'home.html';
+
+    const form = document.getElementById('login-form');
+    const errorBox = document.getElementById('error-box');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.remove('show');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Logging in…';
+      try {
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+        const { token, user } = await Api.login({ username, password });
+        Auth.setSession(token, user);
+        window.location.href = 'home.html';
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.classList.add('show');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Log in';
+      }
+    });
+  </script>
+</body>
+</html>
